@@ -6,79 +6,60 @@
 <title>Ratan Textiles Task Manager</title>
 <script src="config.js"></script>
 <style>
-  :root{--bg:#f6f7f9;--card:#fff;--ink:#172026;--mut:#5f6c7b;--brand:#0f766e;--amber:#f59e0b;--line:#e2e8f0;--red:#dc2626;--grn:#15803d}
-  *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  body{margin:0;background:var(--bg);color:var(--ink)}
-  #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at top left,#fff4d6,#fde6a6 45%,#f8fafc 100%)}
-  .login-card{width:100%;max-width:400px;background:#fff;border-radius:24px;padding:32px 26px;box-shadow:0 20px 50px rgba(15,23,42,.10);text-align:center}
-  .logo-box{width:68px;height:68px;margin:0 auto 10px;border-radius:18px;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;letter-spacing:1px}
-  .tagline{font-size:11px;font-weight:700;color:#d97706;letter-spacing:2.5px;margin-bottom:6px}
-  .dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin:0 3px}
-  .login-card h1{margin:14px 0 4px;font-size:22px}
-  .login-card p.sub{margin:0 0 22px;color:var(--mut);font-size:13px}
-  .field{text-align:left;margin-bottom:14px}
-  .field label{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:6px;letter-spacing:.6px}
-  .field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;background:#f8fafc}
-  .btn-login{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px;box-shadow:0 6px 16px rgba(245,158,11,.3)}
-  .login-foot{margin-top:16px;font-size:12px;color:var(--mut)}
-  .err{color:var(--red);font-size:12px;margin-top:8px;min-height:16px}
-  #appShell{display:none;min-height:100vh}
-  .layout{display:flex;min-height:100vh}
-  aside{width:245px;background:#0f172a;color:#e2e8f0;padding:16px 12px;flex-shrink:0;overflow-y:auto}
-  .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;border-bottom:1px solid #1e293b;margin-bottom:10px}
-  .brand .b-ic{width:34px;height:34px;border-radius:9px;background:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800}
-  .nav-grp{font-size:10px;font-weight:700;color:#94a3b8;letter-spacing:1.2px;margin:14px 8px 6px;text-transform:uppercase}
-  .nav-btn{width:100%;text-align:left;background:transparent;color:#cbd5e1;border:none;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;align-items:center}
-  .nav-btn:hover,.nav-btn.active{background:#1e293b;color:#fff}
-  main{flex:1;min-width:0;display:flex;flex-direction:column}
-  header{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .h-left{display:flex;align-items:center;gap:10px}
-  .menu-toggle{display:none;border:1px solid var(--line);background:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:16px}
-  .pill{font-size:11px;padding:4px 10px;border-radius:99px;font-weight:700;background:#ecfdf5;color:var(--grn)}
-  .pill.off{background:#fef3c7;color:#b45309}
-  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600}
-  .btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
-  .btn.dgr{background:#fee2e2;color:var(--red);border-color:#fecaca}
-  #content{padding:18px 18px 56px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-  .kpi{font-size:26px;font-weight:800;margin-top:4px}
-  .tbl-wrap{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-  th{background:#f8fafc;color:var(--mut);font-weight:700}
-  .row-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end}
-  @media(max-width:820px){aside{position:fixed;left:-260px;top:0;bottom:0;z-index:50;transition:.2s}aside.open{left:0}.menu-toggle{display:inline-block}}
-  @media print{aside,header,.no-print{display:none!important}#content{padding:0}}
+:root{--bg:#f6f7f9;--card:#fff;--ink:#172026;--mut:#5f6c7b;--brand:#0f766e;--amber:#f59e0b;--line:#e2e8f0;--red:#dc2626;--grn:#15803d}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink)}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at top left,#fff4d6,#fde6a6 45%,#f8fafc 100%)}
+.login-card{width:100%;max-width:400px;background:#fff;border-radius:24px;padding:32px 26px;box-shadow:0 20px 50px rgba(15,23,42,.10);text-align:center}
+.logo-box{width:68px;height:68px;margin:0 auto 10px;border-radius:18px;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.tagline{font-size:11px;font-weight:700;color:#d97706;letter-spacing:2.5px;margin-bottom:6px}
+.dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin:0 3px}
+.login-card h1{margin:14px 0 4px;font-size:22px}.login-card p.sub{margin:0 0 22px;color:var(--mut);font-size:13px}
+.field{text-align:left;margin-bottom:10px}.field label{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#f8fafc}
+.btn-login{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px}
+.err{color:var(--red);font-size:12px;margin-top:8px;min-height:16px}
+#appShell{display:none;min-height:100vh}.layout{display:flex;min-height:100vh}
+aside{width:245px;background:#0f172a;color:#e2e8f0;padding:16px 12px;flex-shrink:0;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;border-bottom:1px solid #1e293b;margin-bottom:10px}
+.brand .b-ic{width:34px;height:34px;border-radius:9px;background:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800}
+.nav-grp{font-size:10px;font-weight:700;color:#94a3b8;letter-spacing:1.2px;margin:12px 8px 6px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+.nav-grp:hover{color:#fff}
+.nav-btn{width:100%;text-align:left;background:transparent;color:#cbd5e1;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.nav-btn:hover,.nav-btn.active{background:#1e293b;color:#fff}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.h-left{display:flex;align-items:center;gap:10px}.menu-toggle{display:none;border:1px solid var(--line);background:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:16px}
+.pill{font-size:11px;padding:4px 10px;border-radius:99px;font-weight:700;background:#ecfdf5;color:var(--grn)}.pill.off{background:#fef3c7;color:#b45309}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600}
+.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}.btn.dgr{background:#fee2e2;color:var(--red);border-color:#fecaca}.btn.sm{padding:4px 8px;font-size:11px}
+#content{padding:18px 18px 56px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}.kpi{font-size:26px;font-weight:800;margin-top:4px}
+.tbl-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f8fafc;color:var(--mut);font-weight:700}
+.row-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-bottom:12px}
+@media(max-width:820px){aside{position:fixed;left:-260px;top:0;bottom:0;z-index:50;transition:.2s}aside.open{left:0}.menu-toggle{display:inline-block}}
+@media print{aside,header,.no-print{display:none!important}#content{padding:0}}
 </style>
 </head>
 <body>
 <div id="loginScreen">
   <div class="login-card">
-    <div class="logo-box">RT</div>
-    <div class="tagline">TASK MANAGER</div>
-    <div class="dots"><span></span><span></span><span></span></div>
-    <h1>Welcome back 👋</h1>
-    <p class="sub">Sign in to your account</p>
-    <div class="field"><label>USERNAME / EMAIL</label><input id="loginUser" placeholder="admin or sup1" value="admin"></div>
-    <div class="field"><label>PASSWORD / PIN</label><input id="loginPin" type="password" placeholder="••••" value="1234"></div>
+    <div class="logo-box">RT</div><div class="tagline">TASK MANAGER</div><div class="dots"><span></span><span></span><span></span></div>
+    <h1>Welcome back 👋</h1><p class="sub">Sign in to your account</p>
+    <div class="field"><label>USERNAME / EMAIL</label><input id="loginUser" value="admin"></div>
+    <div class="field"><label>PASSWORD / PIN</label><input id="loginPin" type="password" value="1234"></div>
     <button class="btn-login" onclick="doLogin()">Sign In →</button>
     <div id="loginErr" class="err"></div>
-    <div class="login-foot">Ratan Textiles Task Manager • <span id="loginStatus">● Demo / Cloud Ready</span></div>
+    <div style="margin-top:16px;font-size:12px;color:var(--mut)">Ratan Textiles Task Manager • Demo / Cloud Ready</div>
   </div>
 </div>
-
 <div id="appShell">
   <div class="layout">
     <aside id="sidebar"></aside>
     <main>
       <header>
-        <div class="h-left">
-          <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
-          <div>
-            <div id="pageTitle" style="font-weight:800;font-size:16px">Dashboard</div>
-            <div id="pageSub" style="font-size:11px;color:var(--mut)">Ratan Textiles • Fast Local-First Sync</div>
-          </div>
+        <div class="h-left"><button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <div><div id="pageTitle" style="font-weight:800;font-size:16px">Dashboard</div><div style="font-size:11px;color:var(--mut)">Ratan Textiles • Fast Local-First Sync</div></div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <span id="syncPill" class="pill off">● Demo Mode</span>
@@ -91,21 +72,72 @@
     </main>
   </div>
 </div>
-
 <script>
 const STORE_KEY="rt_task_db_v1",QUEUE_KEY="rt_task_queue_v1",CFG=window.APP_CONFIG||{APPS_SCRIPT_URL:"",DEFAULT_USERS:[{user:"admin",pin:"1234",role:"Admin",name:"Admin",allowedDepts:["ALL"]}]};
-let currentUser=null,currentPage="dashboard",db=loadDB();
-let lfDeptFilter="ALL",lfAssignWorker=null;
+let currentUser=null,currentPage="dashboard",db=loadDB(),lfDeptFilter="ALL",lfAssignWorker=null;
+let openMenus={masters:false,reports:false};
 
-function defaultDemoDB(){
-  return {
-    items:[
-      {id:"ITM-01",name:"Creative Pillow",size:"18*28",fabric:"Cotton",style:"110234",code:"",unit:"Pcs",remarks:"",status:"Active"},
-      {id:"ITM-02",name:"Bedsheet King",size:"90*100",fabric:"Satin",style:"124772",code:"A1",unit:"Set",remarks:"Export finish",status:"Active"}
-    ],
-    orders:[
-      {orderNo:"R26068",buyer:"Fabindia",itemId:"ITM-01",qty:100,priority:"Urgent",due:"2026-12-30",remarks:"Check piping",status:"Active"},
-      {orderNo:"R26062",buyer:"Westside",itemId:"ITM-02",qty:60,priority:"Normal",due:"2027-01-05",remarks:"",status:"Active"}
-    ],
-    sam:[
-      {itemId:"ITM-
+function defaultDemoDB(){return{
+items:[{id:"ITM-01",name:"Creative Pillow",size:"18*28",fabric:"Cotton",style:"110234",code:"",unit:"Pcs",remarks:"",status:"Active"},{id:"ITM-02",name:"Bedsheet King",size:"90*100",fabric:"Satin",style:"124772",code:"A1",unit:"Set",remarks:"Export finish",status:"Active"}],
+orders:[{orderNo:"R26068",buyer:"Fabindia",itemId:"ITM-01",qty:100,priority:"Urgent",due:"2026-12-30",remarks:"Check piping",status:"Active"},{orderNo:"R26062",buyer:"Westside",itemId:"ITM-02",qty:60,priority:"Normal",due:"2027-01-05",remarks:"",status:"Active"}],
+sam:[{itemId:"ITM-01",stage:"Pressing",sam:3.2,remarks:"Steam press"},{itemId:"ITM-01",stage:"Thread Cutting",sam:1.5,remarks:""},{itemId:"ITM-01",stage:"Final Check",sam:2.0,remarks:""},{itemId:"ITM-02",stage:"Packing",sam:2.5,remarks:"Box fold"}],
+depts:[{id:"D1",main:"Cutting",sub:"",rollout:"Active"},{id:"D2",main:"Stitching",sub:"",rollout:"Active"},{id:"D3",main:"Finishing",sub:"1st Check",rollout:"Active"},{id:"D4",main:"Finishing",sub:"Thread Cutting",rollout:"Active"},{id:"D5",main:"Finishing",sub:"Initial Check",rollout:"Active"},{id:"D6",main:"Finishing",sub:"Final Check",rollout:"Active"},{id:"D7",main:"Pressing",sub:"",rollout:"Active"},{id:"D8",main:"Packing",sub:"",rollout:"Active"}],
+team:[{id:"W1",name:"Ramesh",dept:"Pressing",allowed:"Pressing",remarks:"",status:"Active"},{id:"W2",name:"Pooja",dept:"Finishing",allowed:"Thread Cutting, Initial Check",remarks:"",status:"Active"},{id:"W3",name:"Manoj",dept:"Finishing",allowed:"Final Check, Initial Check",remarks:"",status:"Active"},{id:"W4",name:"Vikram",dept:"Packing",allowed:"Packing, Pressing",remarks:"",status:"Active"}],
+logs:[{id:"LOG-1",batch:"",date:new Date().toISOString().slice(0,10),worker:"Ramesh",stage:"Pressing",orderNo:"R26068",itemId:"ITM-01",workMins:120,pass:30,alt:2,def:1,reason:"Loose Thread",remarks:"Demo entry",by:"admin"}],
+assignments:{},
+settings:{sheetUrl:CFG.APPS_SCRIPT_URL||"",defectReasons:"Oil Stain, Loose Thread, Piping Issue, Stitch Skip, Measurement, Shade Diff, Damage"}
+};}
+function loadDB(){try{const raw=localStorage.getItem(STORE_KEY);return raw?JSON.parse(raw):defaultDemoDB();}catch(e){return defaultDemoDB();}}
+function saveDB(){try{localStorage.setItem(STORE_KEY,JSON.stringify(db));}catch(e){}}
+function ensureA(){if(!db.assignments)db.assignments={};}
+function doLogin(){const u=document.getElementById("loginUser").value.trim().toLowerCase(),p=document.getElementById("loginPin").value.trim(),f=(CFG.DEFAULT_USERS||[]).find(x=>x.user.toLowerCase()===u&&x.pin===p);if(!f){document.getElementById("loginErr").textContent="Invalid username or PIN";return;}currentUser=f;document.getElementById("loginScreen").style.display="none";document.getElementById("appShell").style.display="block";currentPage=f.role==="Admin"?"dashboard":"live_floor";renderSidebar();openPage(currentPage);if(db.settings.sheetUrl)syncFromCloud();}
+function logout(){currentUser=null;document.getElementById("appShell").style.display="none";document.getElementById("loginScreen").style.display="flex";}
+function toggleMenu(k){openMenus[k]=!openMenus[k];renderSidebar();}
+function renderSidebar(){
+  const isA=currentUser&&currentUser.role==="Admin";
+  const btns=(it)=>it.map(([id,l])=>`<button class="nav-btn ${currentPage===id?'active':''}" onclick="openPage('${id}')"><span>${l}</span></button>`).join("");
+  let h=`<div class="brand"><div class="b-ic">RT</div><div><div style="font-weight:800;font-size:14px">Ratan Textiles</div><div style="font-size:11px;color:#94a3b8">${currentUser.name} (${currentUser.role})</div></div></div>`;
+  h+=`<div class="nav-grp">Operations</div>`+btns(isA?[["dashboard","⌂ Dashboard"],["live_floor","⚡ Live Floor (Task)"],["direct","✎ Direct Entry"],["bulk","⇪ Bulk Upload (CSV)"]]:[["live_floor","⚡ Live Floor (Task)"],["direct","✎ Direct Entry"],["bulk","⇪ Bulk Upload (CSV)"]]);
+  if(isA)h+=`<div class="nav-grp" onclick="toggleMenu('masters')"><span>Masters</span><span>${openMenus.masters?'▾':'▸'}</span></div>`+(openMenus.masters?btns([["items","▤ Item Master"],["orders","▣ Order Master"],["sam","◷ SAM Master"],["depts","☰ Dept Master"],["team","♙ Team Master"]]):"");
+  h+=`<div class="nav-grp" onclick="toggleMenu('reports')"><span>Reports & Export</span><span>${openMenus.reports?'▾':'▸'}</span></div>`+(openMenus.reports?btns([["rep_eff","1. Worker Efficiency"],["rep_ord","2. Order Balance"],["rep_def","3. Defect Summary"],["rep_wip","4. Dept WIP"],["rep_log","5. Daily Entry Log"],["rep_buy","6. Buyer Summary"]]):"");
+  if(isA)h+=`<div class="nav-grp">System</div>`+btns([["settings","⚙ Shift & Cloud Sync"]]);
+  document.getElementById("sidebar").innerHTML=h;
+}
+function openPage(id){
+  currentPage=id;
+  if(["items","orders","sam","depts","team"].includes(id))openMenus.masters=true;
+  if(id.startsWith("rep_"))openMenus.reports=true;
+  document.getElementById("sidebar").classList.remove("open");renderSidebar();
+  const c=document.getElementById("content"),t=document.getElementById("pageTitle");
+  const p={dashboard:["Dashboard",renderDashboard],live_floor:["Live Floor (Task Manager)",renderLiveFloor],direct:["Direct Task Entry",renderDirect],bulk:["Bulk Upload (CSV)",renderBulk],items:["Item Master",renderItems],orders:["Order Master",renderOrders],sam:["SAM Master",renderSAM],depts:["Dept Master",renderDepts],team:["Team Master",renderTeam],rep_eff:["Worker Efficiency",renderRepEff],rep_ord:["Order Balance",renderRepOrd],rep_def:["Defect Summary",renderRepDef],rep_wip:["Dept WIP",renderRepWip],rep_log:["Daily Entry Log",renderRepLog],rep_buy:["Buyer Summary",renderRepBuy],settings:["Shift & Cloud Sync",renderSettings]};
+  const[title,fn]=p[id]||p.dashboard;t.textContent=title;c.innerHTML=fn();
+}
+function stageList(){return db.depts.filter(d=>d.rollout==="Active").map(d=>d.sub?d.sub:d.main);}
+function itemLabel(id){const i=db.items.find(x=>x.id===id);return i?`${i.name} | ${i.size} | ${i.style}${i.code?' | '+i.code:''}`:id;}
+function getSam(itemId,stage){const s=db.sam.find(x=>x.itemId===itemId&&x.stage===stage);return s?Number(s.sam):2.0;}
+function queueOrPush(tab,row){if(!db.settings.sheetUrl)return;fetch(db.settings.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({action:"append",tab,row})}).then(()=>setSyncStatus("● Synced",true)).catch(()=>setSyncStatus("● Offline",false));}
+function setSyncStatus(txt,ok){const el=document.getElementById("syncPill");el.textContent=txt;el.className="pill"+(ok?"":" off");}
+async function syncFromCloud(){if(!db.settings.sheetUrl){setSyncStatus("● Demo Mode",false);return;}setSyncStatus("● Syncing...",false);try{const r=await fetch(db.settings.sheetUrl);const j=await r.json();if(j&&j.ok){setSyncStatus("● Synced",true);openPage(currentPage);}}catch(e){setSyncStatus("● Offline Cache",false);}}
+function renderDashboard(){
+  const tp=db.logs.reduce((s,l)=>s+Number(l.pass||0),0),ta=db.logs.reduce((s,l)=>s+Number(l.alt||0),0),td=db.logs.reduce((s,l)=>s+Number(l.def||0),0),tw=tp+ta+td,ip=tw?(((ta+td)/tw)*100).toFixed(1):"0.0";
+  return `<div class="grid"><div class="card"><div>Active Workers</div><div class="kpi">${db.team.filter(w=>w.status==="Active").length}</div></div><div class="card"><div>Active Orders</div><div class="kpi">${db.orders.filter(o=>o.status==="Active").length}</div></div><div class="card"><div>Total Pass Pcs</div><div class="kpi">${tp}</div></div><div class="card"><div>Alter / Defect %</div><div class="kpi">${ip}%</div><div style="font-size:11px;color:var(--mut)">Alt: ${ta} | Def: ${td}</div></div></div><div class="card"><b>Floor Flow (Department Master Sync)</b><p style="font-size:13px;color:var(--mut)">${stageList().join(" → ")}</p></div>`;
+}
+function calcNetMins(startStr,durMins){
+  const[sh,sm]=(startStr||"09:30").split(":").map(Number),sMin=sh*60+sm,eMin=sMin+Number(durMins||0);
+  const ov=Math.max(0,Math.min(eMin,810)-Math.max(sMin,780)),net=Math.max(0,Number(durMins||0)-ov);
+  return{endStr:`${String(Math.floor(eMin/60)%24).padStart(2,"0")}:${String(eMin%60).padStart(2,"0")}`,netMins:net,lunchDeducted:ov>0};
+}
+function renderLiveFloor(){
+  ensureA();const stages=stageList(),workers=db.team.filter(w=>w.status==="Active"&&(lfDeptFilter==="ALL"||w.dept===lfDeptFilter||(w.allowed||"").includes(lfDeptFilter))),freeCount=workers.filter(w=>!db.assignments[w.name]).length;
+  let h=`<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>Live Floor — Task Assignment (Auto Time-Slot → SAM Target)</b><div style="font-size:12px;color:var(--mut)">Lunch (13:00–13:30) auto-minus • ${freeCount} FREE</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select onchange="lfDeptFilter=this.value;openPage('live_floor')" style="padding:7px;border:1px solid var(--line);border-radius:8px"><option value="ALL">All Departments</option>${stages.map(s=>`<option value="${s}" ${lfDeptFilter===s?"selected":""}>${s}</option>`).join("")}</select><button class="btn pri" onclick="autoAssignFree()">⚡ Free Workers Ko Auto-Assign</button><button class="btn" onclick="copyWhatsAppReport()">WhatsApp Report</button></div></div><div class="grid">`;
+  workers.forEach(w=>{const a=db.assignments[w.name];
+    if(a){const sam=getSam(a.itemId,a.stage),s100=sam>0?Math.floor(a.netMins/sam):0,t80=Math.floor(s100*0.8);
+      h+=`<div class="card" style="border-left:4px solid var(--brand)"><div style="display:flex;justify-content:space-between"><b>${w.name}</b><span class="pill">WORKING</span></div><div style="font-size:12px;color:var(--mut);margin:4px 0">${a.stage} • ${a.startStr} → ${a.endStr}</div><div style="font-size:13px;font-weight:600;margin:6px 0">${a.orderNo} — ${itemLabel(a.itemId)}</div><div style="font-size:12px;color:var(--mut)">Net: <b>${a.netMins} min</b>${a.lunchDeducted?" (Lunch minus)":""} • SAM: ${sam}</div><div style="font-size:12.5px;margin:8px 0"><b>100% Std: ${s100}</b> | <span style="color:#b45309"><b>80% Tgt: ${t80}</b></span></div><button class="btn pri" style="width:100%" onclick="finishTask('${w.name}')">✓ Finish → Next</button></div>`;
+    }else{
+      h+=`<div class="card" style="border-left:4px solid #f59e0b"><div style="display:flex;justify-content:space-between"><b>${w.name}</b><span class="pill off">FREE</span></div><div style="font-size:12px;color:var(--mut);margin:4px 0">${w.dept}${w.allowed?" • "+w.allowed:""}</div>`+(lfAssignWorker===w.name?`<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px"><select id="lfOrd" style="padding:7px;border:1px solid var(--line);border-radius:8px">${db.orders.filter(o=>o.status==="Active").map(o=>`<option value="${o.orderNo}\vert{}${o.itemId}">${o.orderNo} •${itemLabel(o.itemId)}</option>`).join("")}</select><div style="display:flex;gap:6px"><input id="lfStart" type="time" value="09:30" style="flex:1;padding:6px;border:1px solid var(--line);border-radius:8px"><input id="lfDur" type="number" value="180" style="width:80px;padding:6px;border:1px solid var(--line);border-radius:8px"></div><div style="display:flex;gap:6px"><button class="btn pri" style="flex:1" onclick="confirmAssign('${w.name}')">Assign</button><button class="btn" onclick="lfAssignWorker=null;openPage('live_floor')">Cancel</button></div></div>`:`<div style="font-size:12px;color:var(--mut);margin:10px 0">Abhi koi item assign nahi hai.</div><button class="btn" style="width:100%" onclick="lfAssignWorker='${w.name}';openPage('live_floor')">+ Assign Item</button>`)+`</div>`;
+    }});
+  return h+`</div>`;
+}
+function confirmAssign(wn){ensureA();const[orderNo,itemId]=document.getElementById("lfOrd").value.split("|"),startStr=document.getElementById("lfStart").value||"09:30",dur=Number(document.getElementById("lfDur").value||180),w=db.team.find(x=>x.name===wn),{endStr,netMins,lunchDeducted}=calcNetMins(startStr,dur);db.assignments[wn]={orderNo,itemId,stage:w?(w.allowed.split(",")[0].trim()||w.dept):"Finishing",startStr,endStr,netMins,lunchDeducted};lfAssignWorker=null;saveDB();openPage("live_floor");}
+function autoAssignFree(){ensureA();const ao=db.orders.filter(o=>o.status==="Active");if(!ao.length){alert("Koi active order nahi hai.");return;}const u=ao.find(o=>o.priority==="Urgent")||ao[0];let c=0;db.team.filter(w=>w.status==="Active"&&!db.assignments[w.name]).forEach(w=>{const{endStr,netMins,lunchDeducted}=calcNetMins("09:30",210);db.assignments[w.name]={orderNo:u.orderNo,itemId:u.itemId,stage:w.allowed.split(",")[0].trim()||w.dept,startStr:"09:30",endStr,netMins,lunchDeducted};c++;});saveDB();openPage("live_floor");alert(`${c} FREE worker(s) ko ${u.orderNo} assign ho gaya!`);}
+function finishTask(wn){ensureA();const a=db.assignments[wn];if(!a)return;const pq=prompt(`${wn} (${a.orderNo}) — Pass Pcs?`,"0");if(pq===null)return;const row={id:"LOG-"+Date.now().toString().slice(-5),batch:"",date:new Date().toISOString().slice(0,10),worker:wn,stage:a.stage,orderNo:a.orderNo,itemId:a.itemId,workMins:a.netMins,pass:Number(pq||0),alt:0,def:0,reason:"",remarks:"Live Floor",by:currentUser.user};db.logs.unshift(row);delete db.assignments[wn];saveDB();queueOrPush("logs",{"Log ID":row.id,"Date":row.date,"Worker":row.
